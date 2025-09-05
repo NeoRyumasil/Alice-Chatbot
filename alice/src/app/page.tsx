@@ -1,9 +1,32 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+    <div className="relative min-h-screen bg-[conic-gradient(at_bottom_left,_var(--tw-gradient-stops))] from-slate-950 via-blue-950 to-slate-950 flex flex-col items-center overflow-hidden">
+      <Image 
+        src="/gddbackground.svg" 
+        alt="Background"
+        fill
+        className="object-cover object-center opacity-80"
+        priority
+      />
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/80 pointer-events-none" />
+      
+      <main className="relative flex flex-col gap-8 items-center justify-center min-h-screen w-full max-w-2xl mx-auto px-4 py-12">
+        <Link
+          href="/alicepage"
+          className="relative group bg-gradient-to-r from-blue-500 to-cyan-500 p-[2px] rounded-2xl overflow-hidden transition-all hover:scale-105"
+        >
+          <div className="relative px-8 py-4 bg-black rounded-2xl flex items-center gap-4 group-hover:bg-opacity-90">
+            <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              Chat with Alice AI ⚡
+            </span>
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-500 opacity-0 group-hover:opacity-20 blur transition-opacity" />
+        </Link>
+
         <Image
           className="dark:invert"
           src="/next.svg"
