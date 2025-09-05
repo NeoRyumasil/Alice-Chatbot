@@ -9,8 +9,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Send } from 'lucide-react';
-
 import Image from "next/image";
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 export default function Home() {
   const [input, setInput] = useState('');
@@ -82,25 +83,40 @@ export default function Home() {
                         {message.role === 'assistant' ? 'Alice' : 'You'}
                       </span>
                     </div>
-                    <div className="prose prose-invert prose-sm max-w-none prose-pre:bg-slate-900/50 prose-pre:border prose-pre:border-blue-500/20 prose-pre:rounded-lg">
-                      <div className="whitespace-pre-wrap text-sm">
+                    <div className="prose prose-invert prose-sm max-w-none">
+                      <div className={`whitespace-pre-wrap text-sm ${
+                        message.role === 'assistant'
+                          ? 'text-blue-100 group-hover:text-blue-50'
+                          : 'text-slate-300 group-hover:text-slate-200'
+                      }`}>
                         {message.parts.map((part, i) => {
                           switch (part.type) {
                             case 'text':
                               return (
-                                <div key={`${message.id}-${i}`} 
-                                   className={`prose-p:mb-2 prose-p:last:mb-0 prose-p:leading-relaxed
-                                   prose-headings:text-blue-400 prose-headings:font-bold
-                                   prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline
-                                   prose-code:text-blue-300 prose-code:bg-blue-950/30 prose-code:px-1 prose-code:rounded
-                                   prose-strong:text-blue-300 prose-em:text-blue-200/90
-                                   ${
-                                     message.role === 'assistant' 
-                                      ? 'prose-p:text-blue-100 group-hover:prose-p:text-blue-50 transition-colors duration-300' 
-                                      : 'prose-p:text-slate-300 group-hover:prose-p:text-slate-200 transition-colors duration-300'
-                                   }`}
-                                   dangerouslySetInnerHTML={{ __html: part.text }}
-                                />
+                                <ReactMarkdown
+                                  key={`${message.id}-${i}`}
+                                  remarkPlugins={[remarkGfm]}
+                                  components={{
+                                    p: ({children}) => <p className="mb-2 last:mb-0 leading-relaxed">{children}</p>,
+                                    h1: ({children}) => <h1 className="text-blue-400 font-bold">{children}</h1>,
+                                    h2: ({children}) => <h2 className="text-blue-400 font-bold">{children}</h2>,
+                                    h3: ({children}) => <h3 className="text-blue-400 font-bold">{children}</h3>,
+                                    a: ({href, children}) => <a href={href} className="text-blue-400 no-underline hover:underline">{children}</a>,
+                                    code: ({children}) => <code className="text-blue-300 bg-blue-950/30 px-1 rounded">{children}</code>,
+                                    strong: ({children}) => <strong className="text-blue-300">{children}</strong>,
+                                    em: ({children}) => <em className="text-blue-200/90">{children}</em>,
+                                    table: ({children}) => <table className="border-collapse w-full">{children}</table>,
+                                    th: ({children}) => <th className="border border-blue-500/20 p-2 bg-blue-950/30">{children}</th>,
+                                    td: ({children}) => <td className="border border-blue-500/20 p-2">{children}</td>,
+                                    ul: ({children}) => <ul className="list-disc pl-4">{children}</ul>,
+                                    ol: ({children}) => <ol className="list-decimal pl-4">{children}</ol>,
+                                    blockquote: ({children}) => <blockquote className="border-l-4 border-blue-500/50 pl-4 italic">{children}</blockquote>,
+                                    hr: () => <hr className="border-blue-500/20" />,
+                                    pre: ({children}) => <pre className="bg-slate-900/50 border border-blue-500/20 rounded-lg p-4 my-2">{children}</pre>
+                                  }}
+                                >
+                                  {part.text}
+                                </ReactMarkdown>
                               );
                             default:
                               return null;
