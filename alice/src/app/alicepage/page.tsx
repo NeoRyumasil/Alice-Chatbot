@@ -29,9 +29,11 @@ export default function Home() {
         src="/gddbackground.svg" 
         alt="Background"
         fill
-        className="object-cover object-center opacity-20"
+        className="object-cover object-center opacity-100"
         priority
       />
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/80 pointer-events-none" />
       {/* Header */}
       <header className="sticky top-0 z-10 w-full bg-slate-950/50 backdrop-blur-xl border-b border-blue-500/10">
         <div className="container max-w-2xl mx-auto py-4">
